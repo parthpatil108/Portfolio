@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar for a slightly cleaner look */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1; 
+    border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #475569; 
+}
+
+/* Section transitions */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(20px);
+    visibility: hidden;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, visibility;
+}
+
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
+
+/* Glassmorphism utilities */
+.glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* ---- Blob animations (hero background orbs) ---- */
+@keyframes blob {
+    0%,  100% { transform: translate(0px,  0px)  scale(1);    }
+    33%        { transform: translate(18px, -26px) scale(1.06); }
+    66%        { transform: translate(-14px, 14px) scale(0.95); }
+}
+
+.animate-blob          { animation: blob 9s infinite ease-in-out; }
+.animation-delay-2000  { animation-delay: 2s;  }
+.animation-delay-4000  { animation-delay: 4s;  }
+
+/* ---- Text selection highlight ---- */
+::selection {
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+/* ---- Nav link underline micro-interaction ---- */
+.nav-link {
+    position: relative;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1.5px;
+    background: currentColor;
+    border-radius: 9999px;
+    transition: width 0.25s ease;
+}
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* ---- Dot-grid background for hero ---- */
+.dot-grid {
+    background-image: radial-gradient(circle, #94a3b8 1px, transparent 1px);
+    background-size: 28px 28px;
+}
